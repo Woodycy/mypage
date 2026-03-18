@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 - 专业程序员</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 头部介绍 */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .title {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .header .intro {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #bbb;
+        }
+
+        /* 技能区域 */
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .skill-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .skill-card p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #a0a0ff;
+        }
+
+        /* 项目经验 */
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .project-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 3px solid #667eea;
+        }
+
+        .project-item h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .project-item .tech {
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .project-item p {
+            color: #999;
+            line-height: 1.6;
+        }
+
+        /* 联系方式 */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: background 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-item .icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-item .label {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .contact-item .value {
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部介绍 -->
+        <header class="header">
+            <div class="avatar">👨‍💻</div>
+            <h1>你好，我是一名程序员</h1>
+            <p class="title">全栈开发工程师 / 技术爱好者</p>
+            <p class="intro">
+                拥有多年软件开发经验，热爱编程，专注于构建高质量、可扩展的应用程序。
+                对新技术保持敏锐的好奇心，追求代码的优雅与简洁。
+                始终相信技术可以改变世界，用代码创造价值。
+            </p>
+        </header>
+
+        <!-- 技能专长 -->
+        <section class="section">
+            <h2>技能专长</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>前端开发</h3>
+                    <p>精通现代前端技术栈，注重用户体验与性能优化</p>
+                    <div class="skill-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Vue</span>
+                        <span class="tag">React</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>后端开发</h3>
+                    <p>熟悉服务端架构设计，擅长高并发系统开发</p>
+                    <div class="skill-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Go</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>数据库</h3>
+                    <p>熟练掌握关系型与非关系型数据库的设计与优化</p>
+                    <div class="skill-tags">
+                        <span class="tag">MySQL</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Redis</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>DevOps</h3>
+                    <p>具备CI/CD实践经验，熟悉容器化与云服务部署</p>
+                    <div class="skill-tags">
+                        <span class="tag">Docker</span>
+                        <span class="tag">K8s</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">Linux</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目经验 -->
+        <section class="section">
+            <h2>项目经验</h2>
+            <div class="project-list">
+                <div class="project-item">
+                    <h3>企业级后台管理系统</h3>
+                    <p class="tech">技术栈：Vue3 + TypeScript + Element Plus + Node.js</p>
+                    <p>负责系统架构设计与核心模块开发，实现了权限管理、数据可视化、工作流引擎等功能，支撑企业日常运营管理。</p>
+                </div>
+                <div class="project-item">
+                    <h3>电商平台微服务系统</h3>
+                    <p class="tech">技术栈：Spring Cloud + MySQL + Redis + RabbitMQ</p>
+                    <p>参与电商核心系统的微服务改造，负责订单、库存模块的设计与开发，优化了系统性能，提升了并发处理能力。</p>
+                </div>
+                <div class="project-item">
+                    <h3>数据可视化分析平台</h3>
+                    <p class="tech">技术栈：React + ECharts + Python + ClickHouse</p>
+                    <p>独立完成数据可视化平台的开发，支持多数据源接入，提供丰富的图表组件，助力企业数据驱动决策。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section class="section">
+            <h2>联系方式</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="icon">📧</div>
+                    <div>
+                        <div class="label">邮箱</div>
+                        <div class="value">dev@example.com</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">🐙</div>
+                    <div>
+                        <div class="label">GitHub</div>
+                        <div class="value">github.com/username</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">💼</div>
+                    <div>
+                        <div class="label">微信</div>
+                        <div class="value">wechat_id</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">🌐</div>
+                    <div>
+                        <div class="label">个人博客</div>
+                        <div class="value">blog.example.com</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2024 - 用代码书写精彩人生</p>
+        </footer>
+    </div>
+</body>
+</html>
